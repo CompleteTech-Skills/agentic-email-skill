@@ -1,0 +1,147 @@
+{
+ "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+ "evidence": {
+  "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+  "inputs": {
+   "description": "Draft CompleteTech LLC sales and lifecycle email copy and sequences, rendered as branded PDFs.",
+   "icon_sha256": "a8284541d951e91ebcadcb624f860c8ebfcc84aa8ab2c5d1fb0c5a2c352b69a8",
+   "language": "Python",
+   "license": "MIT",
+   "override_sha256": null,
+   "owner": "CompleteTech-Skills",
+   "repo": "agentic-email-skill",
+   "topics": [
+    "agentic-development",
+    "agentic-workflows",
+    "claude-skill",
+    "codex-skill",
+    "completetech",
+    "email",
+    "pdf-generator",
+    "sales"
+   ],
+   "type": "agent-skills",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "f28c12c81f13ea3722dd5aaaad986cde18e14f58d02b9cbf8b4e4e48ce2be23a"
+   },
+   "assets/examples/example.webp": {
+    "sha256": "348b2145b225a132c9728b26642bd7f52f82c9ba49f7d16739ee3d1039b789ed"
+   },
+   "docs/images/banner.png": {
+    "sha256": "6dc7ef38ade76f9cef87e6363c5daf09004734f8c299cbea9912fff0ae2e774f"
+   },
+   "docs/images/card.svg": {
+    "sha256": "89ec497e5a82b5ce816446de7aa69ca56a8384bd9e0af5dd2136149691ca8549"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "b65ff426ecf9e00d475f5f49caeab76db6740a7d2546553d3e9374fd14eb34a1",
+ "inputs": {
+  "description": "Draft CompleteTech LLC sales and lifecycle email copy and sequences, rendered as branded PDFs.",
+  "icon_sha256": "a8284541d951e91ebcadcb624f860c8ebfcc84aa8ab2c5d1fb0c5a2c352b69a8",
+  "language": "Python",
+  "license": "MIT",
+  "override_sha256": null,
+  "owner": "CompleteTech-Skills",
+  "repo": "agentic-email-skill",
+  "topics": [
+   "agentic-development",
+   "agentic-workflows",
+   "claude-skill",
+   "codex-skill",
+   "completetech",
+   "email",
+   "pdf-generator",
+   "sales"
+  ],
+  "type": "agent-skills",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 64934,
+   "chips": [
+    {
+     "box": [
+      520,
+      257.9,
+      96.1,
+      38
+     ],
+     "kind": "key",
+     "source": "cli",
+     "text": "Python"
+    },
+    {
+     "box": [
+      628.1,
+      257.9,
+      80.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Tests"
+    },
+    {
+     "box": [
+      720.2,
+      257.9,
+      147.3,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "CI workflows"
+    }
+   ],
+   "fingerprint": "b65ff426ecf9e00d475f5f49caeab76db6740a7d2546553d3e9374fd14eb34a1",
+   "icon_source": "cli",
+   "px": [
+    1280,
+    360
+   ],
+   "repository_id": 1248332366,
+   "scale": 1,
+   "sha256": "6dc7ef38ade76f9cef87e6363c5daf09004734f8c299cbea9912fff0ae2e774f"
+  },
+  "card.svg": {
+   "bytes": 23405,
+   "fingerprint": "b65ff426ecf9e00d475f5f49caeab76db6740a7d2546553d3e9374fd14eb34a1",
+   "repository_id": 1248332366,
+   "sha256": "89ec497e5a82b5ce816446de7aa69ca56a8384bd9e0af5dd2136149691ca8549"
+  }
+ },
+ "provenance": {
+  "fingerprint": "b65ff426ecf9e00d475f5f49caeab76db6740a7d2546553d3e9374fd14eb34a1",
+  "first_run_at": "2026-12-01T07:47:32Z",
+  "last_changed_at": "2026-12-01T07:47:32Z",
+  "last_run_at": "2026-12-01T07:47:32Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "assets/examples/example.webp",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "CompleteTech-Skills/agentic-email-skill",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
