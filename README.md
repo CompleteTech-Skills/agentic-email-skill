@@ -100,7 +100,7 @@ Rendered templates are drafts. Replace placeholders with verified prospect, clie
 
 ## Example
 
-![Outbound Email Sequence preview](assets/examples/example.webp)
+![Outbound Email Sequence preview](assets/examples/example.png)
 
 Example files: [Markdown](assets/examples/example.md) · [PDF](assets/examples/example.pdf) · [DOCX](assets/examples/example.docx).
 
