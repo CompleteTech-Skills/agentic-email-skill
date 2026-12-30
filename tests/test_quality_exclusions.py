@@ -28,7 +28,7 @@ version: 1.0.0
 metadata:
   openclaw:
     skillKey: sample-skill
-    homepage: https://github.com/CompleteTech-LLC/sample-skill
+    homepage: https://github.com/CompleteTech-Skills/agentic-email-skill
     requires:
       bins:
         - python3

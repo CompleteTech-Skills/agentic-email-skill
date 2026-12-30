@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "family": "completetech-skills",
-  "repository": "CompleteTech-LLC/agentic-email-skill",
+  "repository": "CompleteTech-Skills/agentic-email-skill",
   "skill_name": "agentic-email-skill",
   "kind": "catalog-renderer",
   "entrypoints": ["scripts/render_email.py", "scripts/render_pdf.py"],
