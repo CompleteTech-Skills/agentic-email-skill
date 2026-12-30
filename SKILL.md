@@ -53,6 +53,22 @@ Use this skill when verified buyer, workflow, offer, proof, and CTA details need
 | Use verified facts from other skills as context. | Invent client proof, recipient authority, metrics, legal claims, or regulated-use assurances. |
 | Keep messages review-ready and scoped. | Approve external sending or bypass recipient/routing verification. |
 
+## Approval Check Before External Send
+
+Rendered email stays in draft until the sender has explicit approval for the message and recipients. In an orchestrated engagement, record the approval in `project_state.approvals.external_send` (the `recipient_or_external_send` gate) with `approved_by`, an ISO `approved_at` date, and evidence of the authorized scope.
+
+Reserve `status: approved` for full approval of this gate. The validator ignores `permits` for that status, so it would also satisfy the recipient gate for `send_contract`. For partial or conditional approval, preserve the actual status and list only authorized actions in `permits`. For example, permission limited to sending this email uses `status: partial` and `permits: [external_send]`. Honor all recipient limits and conditions.
+
+When `agentic-services-orchestrator-skill` is installed, run its validator against the engagement's current state before sending:
+
+```bash
+python3 /absolute/path/to/agentic-services-orchestrator-skill/scripts/validate_state.py /absolute/path/to/project_state.yaml --action external_send
+```
+
+Replace both paths with the installed orchestrator and actual state file; this email skill does not include `scripts/validate_state.py`. Require a zero exit status and resolve every reported violation before proceeding. This is a deterministic, read-only check, not a runtime guard: it neither sends email nor grants permission to send. The authorized sender must still verify the actual recipients, routing, message and attachments, and current approval.
+
+Without the orchestrator, this skill remains independently usable for local drafting and rendering. Verify the same explicit recipient/send approval before any external delivery through a separately authorized tool; missing tooling or approval is not permission to send.
+
 ## Core Workflow
 
 | Step | Action |
