@@ -3,3 +3,6 @@ subtitle: Sales and lifecycle emails and sequences as branded PDFs
 chips:
   key:
   - 52 email templates
+  attrs:
+  - Python 3.12
+  - Local only
