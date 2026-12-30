@@ -27,11 +27,14 @@ venv/
 env/
 ENV/
 
+# Protective exclusions: keep local environment, secret, and private config files
+# out of ClawHub bundles and structured-file parsing.
 .env
 .env.*
 secrets.json
 *_secret.ini
 *_local.ini
+
 *.tmp
 .DS_Store
 Thumbs.db
