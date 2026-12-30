@@ -1,5 +1,5 @@
 {
- "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "config_sha256": "49c38d02734507c6293afc1c3f4fec704969d03c9bd1df4b1661dd924e1b857a",
  "evidence": {
   "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
   "inputs": {
@@ -44,13 +44,13 @@
   "scope": "recorded-outputs",
   "version": 1
  },
- "fingerprint": "4bb0839d0ce6a4e9ae71265810e61e6dffdcc97cf6d6f43a31e1114810d5a655",
+ "fingerprint": "2767b4d5adc0040b9967a5f83254aa5a16a1a96d62a93b7bd232e1efe15e3991",
  "inputs": {
   "description": "Draft CompleteTech LLC sales and lifecycle email copy and sequences, rendered as branded PDFs.",
   "icon_sha256": "85cfa4edca97df18ad19cb181217dff2e6ffae0f8048726f1ebb40b4ad1ad536",
   "language": "Python",
   "license": "MIT",
-  "override_sha256": "06602bf1a6827d147d760e16d5d8cfc8916a2b17f469722f6ba23d1ba5153e21",
+  "override_sha256": "e1ce952cce6a36c6cf5f68528ab1ac3d37f8b36e5be8c133d7eb57213075258c",
   "owner": "CompleteTech-Skills",
   "repo": "agentic-email-skill",
   "topics": [
@@ -70,7 +70,7 @@
  },
  "outputs": {
   "banner.png": {
-   "bytes": 125401,
+   "bytes": 123741,
    "chips": [
     {
      "box": [
@@ -87,37 +87,26 @@
      "box": [
       740.9,
       240.2,
-      170.0,
+      132.7,
       38
      ],
      "kind": "attr",
-     "source": "topics",
-     "text": "Claude · Codex"
+     "source": "override",
+     "text": "Python 3.12"
     },
     {
      "box": [
-      922.9,
+      885.6,
       240.2,
-      96.1,
+      123.3,
       38
      ],
      "kind": "attr",
-     "source": "meta",
-     "text": "Python"
-    },
-    {
-     "box": [
-      1031.0,
-      240.2,
-      63.6,
-      38
-     ],
-     "kind": "attr",
-     "source": "license",
-     "text": "MIT"
+     "source": "override",
+     "text": "Local only"
     }
    ],
-   "fingerprint": "4bb0839d0ce6a4e9ae71265810e61e6dffdcc97cf6d6f43a31e1114810d5a655",
+   "fingerprint": "2767b4d5adc0040b9967a5f83254aa5a16a1a96d62a93b7bd232e1efe15e3991",
    "icon_source": "repo",
    "px": [
     2560,
@@ -125,7 +114,7 @@
    ],
    "repository_id": 1248332366,
    "scale": 2,
-   "sha256": "62fc25dc766af80aec1188e3972a0286ebc6e6072b524c0c2850fdf80d9b4439"
+   "sha256": "c3516791a4340c62cf8da9d23b72865f7e66289b3b1230494737f0733ffe5ddb"
   },
   "card.svg": {
    "bytes": 24962,

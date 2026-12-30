@@ -27,28 +27,27 @@
 
 ---
 
-A CompleteTech LLC Codex skill for creating agentic development outreach, sales, follow-up, delivery, retention, referral, and win-back emails.
+A CompleteTech LLC Codex skill for drafting agentic development outreach, sales, follow-up, delivery, retention, referral, and win-back emails.
 
 ## About
 
-Part of the CompleteTech LLC agentic services skill library. This skill drafts message copy and sequences that support sales, delivery, retention, referral, and reactivation without replacing specialist artifacts.
+Part of the CompleteTech LLC agentic services skill library. It drafts individual emails and sequences for sales, delivery, retention, referral, and reactivation communication, then can render them as branded PDF and Markdown files. It does not replace specialist proposal, contract, invoice, delivery, or proof artifacts.
 
 ## OpenClaw / ClawHub Metadata
 
 - Skill key: `agentic-email-skill`
-- Version-ready metadata: `1.0.9`
+- Version: `1.0.9`
 - Homepage: https://github.com/CompleteTech-Skills/agentic-email-skill
 - README: https://github.com/CompleteTech-Skills/agentic-email-skill#readme
-- Runtime binaries: `python3`
-- Python packages: `reportlab==4.5.1`, `pyyaml==6.0.3` (optional PNG preview: `pypdfium2==5.8.0`, `pillow==13.0.0`)
-- Intended registry/discovery tags: `latest`, `completetech`, `codex-skill`, `agentic-development`, `agentic-workflows`, `email`, `outreach`, `sales`, `pdf`, `pdf-generator`
-- License: repository code, templates, and documentation use MIT; published by CompleteTech on ClawHub.
-- Brand assets: CompleteTech LLC names, logos, seals, and brand assets are reserved; see `BRAND_ASSETS.md`.
+- Runtime binary: `python3`
+- Python packages from `requirements.txt`: `reportlab==4.5.1`, `pyyaml==6.0.3`, `pypdfium2==5.8.0`, `pillow==13.0.0` (the last two support optional PNG previews)
+- Discovery tags: `latest`, `completetech`, `codex-skill`, `agentic-development`, `agentic-workflows`, `email`, `outreach`, `sales`, `pdf`, `pdf-generator`, `agent-skills`, `agentic-ai`
+- License: MIT for repository code, templates, and documentation. The repository is prepared for ClawHub publishing; publishing requires explicit approval (see `CLAW_HUB_PUBLISHING.md`).
+- Brand assets: CompleteTech LLC names, logos, seals, and brand assets are reserved. See `BRAND_ASSETS.md`.
 
 ## Workflow Diagram
 
 Source: [assets/diagrams/workflow.mmd](assets/diagrams/workflow.mmd).
-
 
 ```mermaid
 flowchart LR
@@ -68,58 +67,81 @@ flowchart LR
 
 ## What It Does
 
-- Selects the right email for the prospect or client stage.
-- Drafts individual emails or full outreach/sales cadences.
+- Selects email templates by buyer context and decision stage.
+- Drafts individual messages and multi-email sequences from supplied facts.
 - Keeps the pitch focused on practical agentic workflow development: discovery, implementation, evaluation, approval gates, monitoring, documentation, and handoff.
-- Includes a near-exhaustive template catalog for end-to-end sales motion.
+- Renders drafts to branded PDF and Markdown, with an optional PNG preview.
+- Includes 52 email templates across outbound, discovery, sales, and post-sale stages.
+- Uses review, verification, and positioning guidance to keep drafts scoped and avoid unsupported claims.
 
 ## Contents
 
-- `SKILL.md` - operating instructions and template-selection guide.
+- `SKILL.md` - skill instructions, selection guidance, workflow, and boundaries.
+- `ONBOARDING.md` - entry points for using the skill.
 - `references/email-catalog.md` - 52 reusable email templates.
-- `references/use-case-decision-table.md` - quick guide for choosing the right email.
-- `references/sequence-blueprints.md` - recommended multi-email cadences.
-- `references/positioning.md` - CompleteTech LLC agentic development positioning and guardrails.
-- `scripts/render_email.py` - deterministic template listing and rendering helper.
-- `scripts/render_pdf.py` - branded CompleteTech PDF generator (Markdown -> PDF + optional PNG preview).
-- `requirements.txt` - Python dependencies for branded PDF rendering.
+- `references/template-index.json` - template metadata used by the renderer.
+- `references/use-case-decision-table.md` - template choices by use case.
+- `references/sequence-blueprints.md` - cadence guidance.
+- `references/positioning.md` - service positioning and guardrails.
+- `scripts/render_email.py` - lists and fills email templates; can invoke the PDF renderer.
+- `scripts/render_pdf.py` - renders supported Markdown content to PDF and can create a PNG montage.
+- `scripts/validate_package.py` and `scripts/validate_quality.py` - package and quality checks.
+- `assets/diagrams/workflow.mmd` - workflow source diagram.
+- `assets/examples/` - committed Markdown, PDF, DOCX, and PNG example artifacts.
+- `assets/logo.png`, `assets/logo-dark.png`, `assets/icon.png`, and `assets/social-preview.png` - image assets.
+- `requirements.txt` - Python packages for PDF generation and optional previews.
+- `pyproject.toml` - Ruff configuration.
+- `agents/openai.yaml` - agent display name, short description, and default prompt.
+- `skill-package.json` - package identity, entry points, and local network mode.
+- `QUALITY.md`, `BRANDING.md`, `BRAND_ASSETS.md`, and `CLAW_HUB_PUBLISHING.md` - quality, brand, and publishing guidance.
+- `LICENSE` - MIT license text.
 
 ## Quick Start
 
+From the repository root, list available templates:
+
 ```bash
 python3 scripts/render_email.py --list
-python3 scripts/render_email.py \
-  --template cold-problem-pilot \
+```
+
+Install the packages listed in `requirements.txt` to render PDFs. Then render a template with values; the default output is `output/<template>.pdf`:
+
+```bash
+pip install -r requirements.txt
+python3 scripts/render_email.py --template cold-problem-pilot \
   --var prospect_name=Alex \
   --var company=Acme \
   --var trigger="the team is scaling support operations" \
   --var workflow="support triage"
 ```
 
-Rendered templates are drafts. Replace placeholders with verified prospect, client, offer, proof, and timing details before use.
+To print the Markdown without making a PDF, add `--no-pdf`. Replace any remaining placeholders and verify recipient, offer, proof, and timing before use. The renderer does not send email.
 
 ## Example
 
-![Outbound Email Sequence preview](assets/examples/example.png)
+<img src="assets/examples/example.png" alt="Outbound Email Sequence preview">
 
 Example files: [Markdown](assets/examples/example.md) · [PDF](assets/examples/example.pdf) · [DOCX](assets/examples/example.docx).
 
-**Outbound email sequence: 3-step cold cadence for a support-triage bottleneck**
+**Outbound email sequence: 3-step cold cadence for a support-triage bottleneck at Northwind Trading Co.**
 
 - Three drafts: cold operations bottleneck, workflow-map follow-up, and breakup.
 - One clear CTA per email; polite opt-out on cold outbound.
 - Drafts only — verify recipient and routing before sending.
 - No fabricated metrics or client names.
 
-Generate it in one command (branded PDF + Markdown, like the contract skill):
+The committed example artifacts use curated, realistic demonstration data for the Northwind Trading Co. support-triage pilot. Pass `--var key=value` to the renderer to fill template placeholders with your own facts.
+
+Rebuild the PDF and PNG preview from the committed Markdown source. The command reads `example.md` and writes only the two outputs:
 
 ```bash
 pip install -r requirements.txt
-python3 scripts/render_email.py --template cold-operations-bottleneck \
+python3 scripts/render_pdf.py --markdown assets/examples/example.md \
   --out assets/examples/example.pdf --png assets/examples/example.png \
-  --markdown-out assets/examples/example.md \
-  --logo assets/logo.png --title "Outbound Email Sequence" --doc-type "EMAIL DRAFTS — VERIFY BEFORE SENDING" \
-  --subtitle "Prospect: <b>Northwind Trading Co.</b>" --meta "SEQUENCE=PRO-OUT-014" --meta "STAGE=Cold outreach"
+  --logo assets/logo.png --title "Outbound Email Sequence" \
+  --doc-type "EMAIL DRAFTS — VERIFY BEFORE SENDING" \
+  --subtitle "Prospect: <b>Northwind Trading Co.</b>" \
+  --meta "SEQUENCE=PRO-OUT-014" --meta "STAGE=Cold outreach"
 ```
 
 | Example artifact | Path |
@@ -128,20 +150,22 @@ python3 scripts/render_email.py --template cold-operations-bottleneck \
 | Branded PDF | `assets/examples/example.pdf` |
 | PNG preview | `assets/examples/example.png` |
 
-The committed example artifacts use curated, realistic demonstration data for the Northwind Trading Co. support-triage pilot. Pass `--var key=value` to fill template placeholders with your own facts.
+## Assets
+
+`assets/logo.png` is the default renderer logo. `assets/diagrams/workflow.mmd` is the workflow diagram source. Example outputs are in `assets/examples/`.
 
 ## Brand Notes
 
-Use a direct, concrete, low-hype tone. Pitch agentic development as bounded workflow implementation with human approval gates, evaluation examples, logging, monitoring, and handoff documentation. Do not invent client proof, metrics, regulated-use assurances, or legal claims.
+Use a direct, concrete, low-hype tone. Present agentic development as bounded workflow implementation with human approval gates, evaluation examples, logging, monitoring, and handoff documentation. Do not invent client proof, metrics, regulated-use assurances, or legal claims.
 
 ## Runtime Permissions
 
 | Area | Runtime behavior |
 |---|---|
-| Execution | Runs local Python entry points: `scripts/render_email.py` and `scripts/render_pdf.py`. |
-| Reads | Bundled templates, references, examples, `assets/logo.png`, and user-provided Markdown or email variables. |
-| Writes | Only user-selected `--out`, `--png`, `--markdown-out`, or default `output/` artifact paths. |
-| Network | Not required and not used for email drafting or document rendering. |
+| Execution | Runs local Python scripts: `scripts/render_email.py`, `scripts/render_pdf.py`, and the validation scripts when explicitly invoked. |
+| Reads | Reads the bundled template catalog and index, selected logo, references, and supplied template variables or Markdown input. |
+| Writes | Writes PDF, PNG, or Markdown files to paths selected by command-line options; PDF defaults to `output/<template>.pdf`. |
+| Network | Email drafting and document rendering do not require or use network access. |
 
 | Not Included | Boundary |
 |---|---|
@@ -151,7 +175,7 @@ Use a direct, concrete, low-hype tone. Pitch agentic development as bounded work
 
 ## Network Boundary
 
-This skill is local-only. It does not include outbound network helpers, callbacks, mail-provider integrations, tracking pixels, or any helper that posts email run metadata to an external service.
+The skill is local-only. It has no outbound network helpers, callbacks, mail-provider integrations, tracking pixels, or helper that posts email run metadata to an external service.
 
 ## License
 
