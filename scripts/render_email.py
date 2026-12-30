@@ -22,7 +22,7 @@ def load_index() -> list[dict[str, str]]:
 def extract_template(template_id: str) -> str:
     text = CATALOG_MD.read_text(encoding="utf-8")
     pattern = re.compile(
-        rf"^### {re.escape(template_id)}\n(?P<body>.*?)(?=^### |\Z)",
+        rf"^### {re.escape(template_id)}\n(?P<body>.*?)(?=^#{{2,3}} |\Z)",
         re.MULTILINE | re.DOTALL,
     )
     match = pattern.search(text)
