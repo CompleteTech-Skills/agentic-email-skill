@@ -17,10 +17,10 @@ Recommended spacing: day 1, day 3, day 7, day 14, day 24.
 Goal: discuss architecture and evaluation.
 
 1. `cold-technical-evaluation`: evaluation-first first touch.
-2. `followup-architecture`: tool routing, retrieval, approval gates.
-3. `followup-monitoring`: logs, tests, and operational controls.
-4. `followup-build-vs-buy`: scoped build angle.
-5. `breakup-technical`: close or defer.
+2. `followup-workflow-map`: adapt to map tool routing, retrieval boundaries, and approval gates.
+3. `followup-risk-controls`: adapt to emphasize logs, tests, and operational controls alongside approval boundaries.
+4. `followup-proofless-value`: adapt for a scoped build angle (one workflow, minimal tools, test set, review queue, and handoff docs); use `close-objection-internal-team` instead if the team is considering building internally.
+5. `breakup-close-loop`: adapt to politely close or defer the technical evaluation thread.
 
 Recommended spacing: day 1, day 4, day 9, day 16, day 28.
 
@@ -30,7 +30,7 @@ Goal: convert trust into a useful first conversation.
 
 1. `warm-intro-context`: acknowledge source and reason.
 2. `warm-intro-workflow`: suggest a specific workflow review.
-3. `warm-intro-next-step`: offer two meeting windows or a one-page outline.
+3. Custom drafting step (not a selectable template ID): offer two meeting windows or a one-page outline (adapt `nurture-one-page-offer` when leading with the one-page workflow assessment).
 
 ## Inbound Lead
 
@@ -39,7 +39,7 @@ Goal: qualify and book discovery.
 1. `inbound-fast-response`: fast acknowledgement.
 2. `inbound-qualification`: ask for workflow, systems, approval constraints.
 3. `inbound-booking`: propose discovery agenda.
-4. `inbound-no-response`: nudge with smaller ask.
+4. `followup-breakthrough-question`: adapt as a nudge with a smaller diagnostic ask.
 
 ## Discovery to Proposal
 
@@ -76,7 +76,7 @@ Goal: move from yes to kickoff.
 Goal: keep confidence high and reduce delivery friction.
 
 1. `kickoff-agenda`: kickoff agenda and required inputs.
-2. `access-request`: request credentials or sandbox access.
+2. `access-request`: request sandbox or test environment access, relevant source docs or examples, tool/API access requirements, sample inputs and expected outputs, approval policy or reviewer list, and logging or retention requirements; do not ask for credentials by email (offer a screen-share walkthrough first for sensitive access).
 3. `weekly-update`: weekly progress update.
 4. `review-ready`: request review of prototype.
 5. `acceptance-request`: ask for acceptance or specific defects.
