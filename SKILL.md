@@ -18,7 +18,7 @@ metadata:
       - kind: uv
         package: pypdfium2==5.8.0
       - kind: uv
-        package: pillow==12.2.0
+        package: pillow==13.0.0
 ---
 
 # Agentic Email Skill
@@ -170,7 +170,7 @@ python3 scripts/render_email.py --template cold-operations-bottleneck \
 |---|---|
 | Markdown subset | `#`, `##`, `###`, paragraphs, `-` bullets, tables, `>` callouts, `**bold**`, and `[PAGE_BREAK]`. |
 | Required package | `reportlab==4.5.1` for PDF rendering. |
-| Optional preview packages | `pypdfium2==5.8.0` and `pillow==12.2.0` for `--png`. |
+| Optional preview packages | `pypdfium2==5.8.0` and `pillow==13.0.0` for `--png`. |
 | Example output | See `assets/examples/` for rendered Markdown, PDF, and PNG artifacts. |
 
 ## Network Boundary
