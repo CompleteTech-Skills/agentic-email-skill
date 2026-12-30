@@ -6,7 +6,7 @@ version: 1.0.9
 metadata:
   openclaw:
     skillKey: agentic-email-skill
-    homepage: https://github.com/CompleteTech-LLC/agentic-email-skill
+    homepage: https://github.com/CompleteTech-Skills/agentic-email-skill
     requires:
       bins:
         - python3
@@ -117,6 +117,10 @@ Choose by current decision point first, then by buyer persona, then by trigger.
 | `references/email-catalog.md` | Near-exhaustive template library by stage. |
 | `references/template-index.json` | Machine-readable template metadata used by the renderer. |
 | `scripts/render_email.py` | Lists templates or renders a draft with placeholders. |
+| `scripts/render_pdf.py` | Renders supported Markdown drafts to branded PDF and optional PNG previews. |
+| `assets/examples/example.md` | Bundled text Markdown source for the demonstration email sequence (included in text-only packages). |
+
+Binary assets such as `assets/logo.png`, `assets/logo-dark.png`, `assets/icon.png`, `assets/social-preview.png`, and the pre-rendered example outputs (`assets/examples/example.pdf`, `assets/examples/example.docx`, `assets/examples/example.png`) are **checkout-only** files present in the full GitHub checkout and excluded from text-only ClawHub bundles by `.clawhubignore`.
 
 ## Runtime Permissions
 
@@ -151,27 +155,45 @@ Artifacts from this skill are delivered as branded CompleteTech LLC **PDF** docu
 ```bash
 pip install -r requirements.txt
 python3 scripts/render_email.py --template cold-operations-bottleneck \
-  --out artifact.pdf --png artifact.png \
+  --out output/outbound-sequence.pdf --png output/outbound-sequence.png \
   --title "Outbound Email Sequence" --doc-type "EMAIL DRAFTS — VERIFY BEFORE SENDING" \
   --subtitle "Prospect: <b>Northwind Trading Co.</b>" --meta "SEQUENCE=PRO-OUT-014" --meta "STAGE=Cold outreach" \
-  --var client_name="Client Name" --var workflow="support triage"
+  --var prospect_name="Alex" --var company="Northwind Trading Co." --var workflow="support triage"
+```
+
+Preview a filled Markdown draft without generating a PDF using `--no-pdf`:
+
+```bash
+python3 scripts/render_email.py --template cold-operations-bottleneck \
+  --var prospect_name="Alex" --var company="Northwind Trading Co." --var workflow="support triage" \
+  --no-pdf
+```
+
+Render an existing Markdown file (such as the bundled `assets/examples/example.md`) to a new PDF output path:
+
+```bash
+python3 scripts/render_pdf.py --markdown assets/examples/example.md \
+  --out output/example-preview.pdf --logo assets/logo.png \
+  --title "Outbound Email Sequence"
 ```
 
 | Output Need | Use |
 |---|---|
-| Branded PDF | `--out artifact.pdf` |
-| PNG preview | `--png artifact.png` |
-| Markdown source | `--markdown-out artifact.md` |
+| Branded PDF | `--out output/outbound-sequence.pdf` |
+| PNG preview | `--png output/outbound-sequence.png` |
+| Markdown source | `--markdown-out output/outbound-sequence.md` |
 | Markdown only | `--no-pdf` |
 | No cover page | `--no-cover` |
-| Existing Markdown to PDF | `python3 scripts/render_pdf.py --markdown artifact.md --out artifact.pdf --logo assets/logo.png --title "..."` |
+| Existing Markdown to PDF | `python3 scripts/render_pdf.py --markdown assets/examples/example.md --out output/example-preview.pdf --logo assets/logo.png --title "Outbound Email Sequence"` |
 
 | Rendering Support | Details |
 |---|---|
 | Markdown subset | `#`, `##`, `###`, paragraphs, `-` bullets, tables, `>` callouts, `**bold**`, and `[PAGE_BREAK]`. |
+| Logo fallback | `render_email.py` defaults `--logo` to `assets/logo.png` when present. In text-only installs (or when `--logo` is omitted, missing, or unreadable), `render_pdf.py` falls back offline to a local `CT` monogram badge instead of downloading artwork. |
 | Required package | `reportlab==4.5.1` for PDF rendering. |
 | Optional preview packages | `pypdfium2==5.8.0` and `pillow==13.0.0` for `--png`. |
-| Example output | See `assets/examples/` for rendered Markdown, PDF, and PNG artifacts. |
+| Bundled text input | `assets/examples/example.md` is included in text-only bundles. |
+| Checkout-only binary outputs | `assets/examples/example.pdf`, `assets/examples/example.docx`, and `assets/examples/example.png` are reference outputs in the full checkout; write new runs under `output/`. |
 
 ## Network Boundary
 
